@@ -1,6 +1,7 @@
+"use client";
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { supabase } from '../../../lib/supabase/client';
-import { useRouter } from 'next/router';
 
 const RegisterPage = () => {
     const [email, setEmail] = useState('');

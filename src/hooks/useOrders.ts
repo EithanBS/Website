@@ -1,4 +1,4 @@
-Sure, here's the contents for the file /school-canteen-system/school-canteen-system/src/hooks/useOrders.ts:
+
 
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase/client';

@@ -28,4 +28,5 @@ const FoodCard: React.FC<FoodCardProps> = ({ imageUrl, name, price, stock, onAdd
     );
 };
 
+export { FoodCard };
 export default FoodCard;

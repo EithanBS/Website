@@ -1,6 +1,7 @@
 import React from 'react';
 
-const Notifications: React.FC<{ notifications: string[] }> = ({ notifications }) => {
+const Notifications = (props: any) => {
+    const { notifications } = props;
     return (
         <div className="bg-gray-800 p-4 rounded-lg shadow-lg">
             <h2 className="text-lg font-semibold text-blue-500">Notifications</h2>
@@ -19,4 +20,5 @@ const Notifications: React.FC<{ notifications: string[] }> = ({ notifications })
     );
 };
 
+export { Notifications };
 export default Notifications;
