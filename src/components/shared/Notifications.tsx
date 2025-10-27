@@ -1,22 +1,17 @@
-import React from 'react';
+import React from "react";
 
-const Notifications: React.FC<{ notifications: string[] }> = ({ notifications }) => {
-    return (
-        <div className="bg-gray-800 p-4 rounded-lg shadow-lg">
-            <h2 className="text-lg font-semibold text-blue-500">Notifications</h2>
-            <ul className="mt-2">
-                {notifications.length > 0 ? (
-                    notifications.map((notification, index) => (
-                        <li key={index} className="text-gray-300">
-                            {notification}
-                        </li>
-                    ))
-                ) : (
-                    <li className="text-gray-500">No notifications available.</li>
-                )}
-            </ul>
+const Notifications: React.FC<{ messages?: string[] }> = ({ messages = [] }) => {
+  if (!messages.length) return null;
+  return (
+    <div className="fixed top-4 right-4 space-y-2 z-50">
+      {messages.map((m, i) => (
+        <div key={i} className="bg-white/5 text-white p-3 rounded shadow">
+          {m}
         </div>
-    );
+      ))}
+    </div>
+  );
 };
 
+export { Notifications };
 export default Notifications;

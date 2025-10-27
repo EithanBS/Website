@@ -1,4 +1,4 @@
-Sure, here's the contents for the file /school-canteen-system/school-canteen-system/src/app/page.tsx:
+
 
 import React from 'react';
 import Header from '../components/shared/Header';

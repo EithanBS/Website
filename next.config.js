@@ -1,7 +1,9 @@
 module.exports = {
   reactStrictMode: true,
   images: {
-    domains: ['your-image-domain.com'], // Replace with your image domain
+    remotePatterns: [
+      { protocol: 'https', hostname: '**' }
+    ]
   },
   env: {
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,

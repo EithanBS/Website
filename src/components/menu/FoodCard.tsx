@@ -1,31 +1,31 @@
-import React from 'react';
+import React from "react";
 
-interface FoodCardProps {
-    imageUrl: string;
-    name: string;
-    price: number;
-    stock: number;
-    onAddToCart: () => void;
-}
-
-const FoodCard: React.FC<FoodCardProps> = ({ imageUrl, name, price, stock, onAddToCart }) => {
-    return (
-        <div className="bg-gray-800 rounded-lg shadow-lg p-4 flex flex-col items-center">
-            <img src={imageUrl} alt={name} className="w-full h-32 object-cover rounded-md mb-2" />
-            <h3 className="text-lg font-semibold text-white">{name}</h3>
-            <p className="text-blue-400">${price.toFixed(2)}</p>
-            <p className={`text-sm ${stock > 0 ? 'text-green-400' : 'text-red-400'}`}>
-                {stock > 0 ? `${stock} in stock` : 'Out of stock'}
-            </p>
-            <button 
-                onClick={onAddToCart} 
-                disabled={stock === 0} 
-                className={`mt-2 px-4 py-2 rounded bg-blue-600 text-white ${stock === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-700'}`}
-            >
-                Add to Cart
-            </button>
-        </div>
-    );
+type Props = {
+  item: any;
+  onAdd?: () => void;
 };
 
+const FoodCard: React.FC<Props> = ({ item, onAdd }) => {
+  return (
+    <div className="bg-white/5 rounded-lg p-4 shadow-md">
+      <img
+        src={item?.image_url || "/placeholder.png"}
+        alt={item?.name}
+        className="w-full h-40 object-cover rounded"
+      />
+      <h3 className="mt-2 text-lg font-semibold">{item?.name}</h3>
+      <p className="text-sm text-gray-300">Rp {item?.price}</p>
+      <p className="text-xs text-gray-400">Stock: {item?.stock ?? 0}</p>
+      <button
+        disabled={(item?.stock ?? 0) <= 0}
+        onClick={onAdd}
+        className="mt-2 w-full bg-blue-500 text-white py-2 rounded disabled:opacity-50"
+      >
+        Add to Cart
+      </button>
+    </div>
+  );
+};
+
+export { FoodCard };
 export default FoodCard;

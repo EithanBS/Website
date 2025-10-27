@@ -1,0 +1,3 @@
+module.exports=[50645,a=>{a.n(a.i(27572))},43619,a=>{a.n(a.i(79962))},13718,a=>{a.n(a.i(85523))},18198,a=>{a.n(a.i(45518))},62212,a=>{a.n(a.i(66114))},60168,a=>{"use strict";var b=a.i(7997),c=a.i(54471),d=a.i(22652);a.s(["default",0,()=>(0,b.jsxs)("div",{className:"flex flex-col min-h-screen",children:[(0,b.jsx)(c.default,{}),(0,b.jsxs)("div",{className:"flex flex-1",children:[(0,b.jsx)(d.default,{}),(0,b.jsxs)("main",{className:"flex-1 p-4",children:[(0,b.jsx)("h1",{className:"text-4xl font-bold text-center",children:"Welcome to the School Canteen Ordering System"}),(0,b.jsx)("p",{className:"mt-4 text-center",children:"Log in or register to start ordering your favorite meals!"})]})]})]})])}];
+
+//# sourceMappingURL=_817ba36a._.js.map
