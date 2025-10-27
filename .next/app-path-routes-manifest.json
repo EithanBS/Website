@@ -1,0 +1,10 @@
+{
+  "/(auth)/login/page": "/login",
+  "/(auth)/register/page": "/register",
+  "/(dashboard)/admin/page": "/admin",
+  "/(dashboard)/canteen/page": "/canteen",
+  "/(dashboard)/student/page": "/student",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/page": "/"
+}

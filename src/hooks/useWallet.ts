@@ -1,52 +1,69 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase/client';
+"use client";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase/client";
 
-const useWallet = (userId: string) => {
-    const [balance, setBalance] = useState<number>(0);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
+const useWallet = (userId?: string) => {
+  const [balance, setBalance] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        const fetchBalance = async () => {
-            try {
-                setLoading(true);
-                const { data, error } = await supabase
-                    .from('users')
-                    .select('wallet_balance')
-                    .eq('id', userId)
-                    .single();
+  useEffect(() => {
+    let mounted = true;
 
-                if (error) throw error;
+    const fetchBalance = async () => {
+      if (!userId) {
+        setBalance(0);
+        setLoading(false);
+        return;
+      }
 
-                setBalance(data.wallet_balance);
-            } catch (error) {
-                setError(error.message);
-            } finally {
-                setLoading(false);
-            }
-        };
+      try {
+        setLoading(true);
+        const { data, error } = await supabase
+          .from("app_users")
+          .select("wallet_balance")
+          .eq("id", userId)
+          .single();
 
-        if (userId) {
-            fetchBalance();
-        }
-    }, [userId]);
+        if (error) throw error;
+        if (!mounted) return;
 
-    const topUpBalance = async (amount: number) => {
-        try {
-            const { error } = await supabase
-                .from('users')
-                .update({ wallet_balance: balance + amount })
-                .eq('id', userId);
-
-            if (error) throw error;
-
-            setBalance(prevBalance => prevBalance + amount);
-        } catch (error) {
-            setError(error.message);
-        }
+        setBalance(data?.wallet_balance ?? 0);
+      } catch (err: any) {
+        setError(err?.message ?? String(err));
+      } finally {
+        if (mounted) setLoading(false);
+      }
     };
 
-    return { balance, loading, error, topUpBalance };
+    fetchBalance();
+
+    return () => {
+      mounted = false;
+    };
+  }, [userId]);
+
+  const topUpBalance = async (amount: number) => {
+    if (!userId) {
+      setError("No userId provided");
+      return;
+    }
+
+    try {
+      const newBalance = balance + amount;
+      const { error } = await supabase
+        .from("app_users")
+        .update({ wallet_balance: newBalance })
+        .eq("id", userId);
+
+      if (error) throw error;
+      setBalance(newBalance);
+    } catch (err: any) {
+      setError(err?.message ?? String(err));
+    }
+  };
+
+  return { balance, loading, error, topUpBalance };
 };
 
 export default useWallet;

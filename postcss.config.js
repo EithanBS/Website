@@ -1,6 +1,6 @@
 module.exports = {
   plugins: {
-    // required adapter for Tailwind + PostCSS (new package)
+    // use the PostCSS adapter package for Tailwind
     '@tailwindcss/postcss': {},
     autoprefixer: {},
   },

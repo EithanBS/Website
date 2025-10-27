@@ -1,57 +1,27 @@
+"use client";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase/client";
 
+export const useOrders = (userId?: string) => {
+  const [orders, setOrders] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase/client';
-
-const useOrders = (userId) => {
-    const [orders, setOrders] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchOrders = async () => {
-            try {
-                setLoading(true);
-                const { data, error } = await supabase
-                    .from('orders')
-                    .select('*')
-                    .eq('user_id', userId);
-
-                if (error) throw error;
-
-                setOrders(data);
-            } catch (error) {
-                setError(error.message);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        if (userId) {
-            fetchOrders();
-        }
-    }, [userId]);
-
-    const updateOrderStatus = async (orderId, status) => {
-        try {
-            const { error } = await supabase
-                .from('orders')
-                .update({ status })
-                .eq('id', orderId);
-
-            if (error) throw error;
-
-            setOrders((prevOrders) =>
-                prevOrders.map((order) =>
-                    order.id === orderId ? { ...order, status } : order
-                )
-            );
-        } catch (error) {
-            setError(error.message);
-        }
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      setLoading(true);
+      let q = supabase.from("orders").select("*").order("created_at", { ascending: false });
+      if (userId) q = q.eq("user_id", userId);
+      const { data } = await q;
+      if (!mounted) return;
+      setOrders(data ?? []);
+      setLoading(false);
     };
+    load();
+    return () => {
+      mounted = false;
+    };
+  }, [userId]);
 
-    return { orders, loading, error, updateOrderStatus };
+  return { orders, loading };
 };
-
-export default useOrders;
